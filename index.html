@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title><model-viewer> Animation Control</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link type="text/css" href="./styles.css" rel="stylesheet"/>
+    <style>
+      /* Simple styling to position your controls over the viewer */
+      .controls {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 10px;
+        border-radius: 8px;
+        z-index: 10;
+      }
+      model-viewer {
+        width: 100%;
+        height: 500px;
+        background-color: #eee;
+      }
+    </style>
+  </head>
+  <body>
+
+    <model-viewer id="gear" 
+      src="lesson 12.glb" 
+      ar ar-modes="webxr scene-viewer quick-look" 
+      camera-controls 
+      tone-mapping="neutral" 
+      poster="poster.png" 
+      shadow-intensity="1" 
+      autoplay 
+      animation-name="ArmatureAction">
+      
+      <div class="progress-bar hide" slot="progress-bar">
+          <div class="update-bar"></div>
+      </div>
+      
+      <button slot="ar-button" id="ar-button">View in your space</button>
+
+      <div class="controls">
+        <div><strong>Animations:</strong></div>
+        <button onClick="playAnim('ArmatureAction')">Base Action</button>
+        <button onClick="playAnim('ArmatureAction.001')">Action 01</button>
+        <button onClick="playAnim('ArmatureAction.002')">Action 02</button>
+        <button id="pauseBtn" onClick="pauseAnimation()">Pause</button>
+      </div>
+    </model-viewer>  
+
+    <script>
+      const modelViewer = document.getElementById('gear');
+
+      // Combined function to handle switching and playing
+      function playAnim(name) {
+        modelViewer.animationName = name;
+        modelViewer.play();
+      }
+
+      function pauseAnimation() {
+        modelViewer.pause();
+      }
+
+      // Your original requested function names mapped to the new names
+      function Btn01() { playAnim('ArmatureAction.001'); }
+      function Btn02() { playAnim('ArmatureAction.002'); }
+    </script>
+
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  </body>
+</html>
